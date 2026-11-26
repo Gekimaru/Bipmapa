@@ -7,7 +7,7 @@ services:
       - "${APP_PORT:-8080}:80"
     volumes:
       - .:/app/
-    links:
+    depends_on:
       - php
     networks:
       - pg-network
@@ -25,12 +25,15 @@ services:
     networks:
       - pg-network
     volumes:
+      - pg-data:/var/lib/postgresql/data
       - ./docker/db:/docker-entrypoint-initdb.d
 
   php:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
+    depends_on:
+      - db
     volumes:
       - .:/app
     networks:
@@ -38,6 +41,7 @@ services:
 
   ollama:
     image: ollama/ollama:latest
+    profiles: ["ai"]   # opt-in: docker compose --profile ai up -d (needs an NVIDIA GPU)
     gpus: all
     ports:
       - "11434:11434"
