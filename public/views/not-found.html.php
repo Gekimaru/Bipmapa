@@ -1,15 +1,10 @@
-<!doctype html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle) ?></title>
-</head>
-<body>
-    <main>
-        <h1>404</h1>
-        <p>Taka strona nie istnieje.</p>
-        <a href="/">Wróć na stronę główną</a>
+<?php
+require __DIR__ . '/components/head.html.php';
+require __DIR__ . '/components/nav.html.php';
+?>
+    <main id="content">
+        <h1><?= $e($status) ?></h1>
+        <p><?= $e($message) ?></p>
+        <p><a href="/">Wróć na stronę główną</a></p>
     </main>
-</body>
-</html>
+<?php require __DIR__ . '/components/footer.html.php'; ?>

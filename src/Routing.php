@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace App;
 
 use App\Controller\AppController;
+use App\Http\BadRequestException;
+use App\Http\MethodNotAllowedException;
+use App\Http\NotFoundException;
 
 final class Routing
 {
+    /** @var list<array{method:string,pattern:string,controller:class-string,action:string}> */
     private array $routes = [];
 
     public function get(string $path, string $controller, string $action): void
@@ -20,12 +24,8 @@ final class Routing
         $this->add('POST', $path, $controller, $action);
     }
 
-    private function add(
-        string $method,
-        string $path,
-        string $controller,
-        string $action,
-    ): void {
+    private function add(string $method, string $path, string $controller, string $action): void
+    {
         $this->routes[] = [
             'method' => $method,
             'pattern' => $this->createPattern($path),
@@ -34,22 +34,19 @@ final class Routing
         ];
     }
 
-	/* 
-	Funkcja dzieli ścieżkę na fragmenty. Zwykłe fragmenty pozostawia bez zmian, 
-	a fragment zapisany w klamrach, na przykład {id}, zamienia na nazwany 
-	parametr przyjmujący cyfry. Następnie ponownie składa ścieżkę w wyrażenie regularne.
-	*/
+    /**
+     * Splits the path into segments. Plain segments are quoted, a segment like {id} becomes a named
+     * group matching any non-empty text without "/". The value is validated later (400 instead of 404).
+     */
     private function createPattern(string $path): string
     {
         $parts = explode('/', $path);
 
         foreach ($parts as &$part) {
             if (str_starts_with($part, '{') && str_ends_with($part, '}')) {
-                $parameterName = trim($part, '{}');
-                $part = '(?P<' . $parameterName . '>\d+)';
+                $part = '(?P<' . trim($part, '{}') . '>[^/]+)';
                 continue;
             }
-
             $part = preg_quote($part, '~');
         }
         unset($part);
@@ -57,43 +54,66 @@ final class Routing
         return '~^' . implode('/', $parts) . '$~';
     }
 
-    public function dispatch(string $method, string $uri): bool
+    /**
+     * @throws NotFoundException         no route matches the path
+     * @throws MethodNotAllowedException path known, but not for this method
+     * @throws BadRequestException       path parameter ({id}) is malformed
+     */
+    public function dispatch(string $method, string $uri): void
     {
         $path = parse_url($uri, PHP_URL_PATH) ?: '/';
-
-        foreach ($this->routes as $route) {
-            if ($route['method'] !== $method) {
-                continue;
-            }
-
-            if (!preg_match($route['pattern'], $path, $matches)) {
-                continue;
-            }
-
-            $parameters = array_filter(
-                $matches,
-                static fn (int|string $key): bool => is_string($key),
-                ARRAY_FILTER_USE_KEY,
-            );
-
-            $parameters = array_map(
-                static fn (string $value): int|string =>
-                    ctype_digit($value) ? (int) $value : $value,
-                $parameters,
-            );
-
-            $controllerClass = $route['controller'];
-            $controller = new $controllerClass();
-
-            if (!$controller instanceof AppController) {
-                throw new \RuntimeException('Invalid controller');
-            }
-
-            $controller->{$route['action']}(...$parameters);
-
-            return true;
+        if ($path !== '/') {
+            $path = rtrim($path, '/');
         }
 
-        return false;
+        $allowed = [];
+        $matched = null;
+        $matches = [];
+
+        foreach ($this->routes as $route) {
+            if (!preg_match($route['pattern'], $path, $found)) {
+                continue;
+            }
+            $allowed[] = $route['method'];
+            if ($route['method'] === $method && $matched === null) {
+                $matched = $route;
+                $matches = $found;
+            }
+        }
+
+        if ($allowed === []) {
+            throw new NotFoundException();
+        }
+        if ($matched === null) {
+            throw new MethodNotAllowedException(array_values(array_unique($allowed)));
+        }
+
+        $parameters = [];
+        foreach ($matches as $key => $value) {
+            if (is_string($key)) {
+                $parameters[$key] = $this->castParameter($key, (string) $value);
+            }
+        }
+
+        $controllerClass = $matched['controller'];
+        $controller = new $controllerClass();
+
+        if (!$controller instanceof AppController) {
+            throw new \RuntimeException('Invalid controller');
+        }
+
+        $controller->{$matched['action']}(...$parameters);
+    }
+
+    private function castParameter(string $name, string $value): int|string
+    {
+        if ($name === 'id' || str_ends_with($name, 'Id')) {
+            if (!ctype_digit($value) || strlen($value) > 9 || (int) $value < 1) {
+                throw new BadRequestException('Identyfikator musi być dodatnią liczbą całkowitą.');
+            }
+            return (int) $value;
+        }
+
+        return $value;
     }
 }
