@@ -64,10 +64,10 @@
         </section>
 
         <section aria-labelledby="geo-heading">
-            <h2 id="geo-heading">Geokodowanie OSM &ndash; kolejka (<?= count($geocodingQueue) ?>)</h2>
+            <h2 id="geo-heading">Geokodowanie OSM - kolejka (<?= count($geocodingQueue) ?>)</h2>
             <ul>
 <?php foreach ($geocodingQueue as $item): ?>
-                <li><?= $e($item['authority']) ?> &ndash; <?= $e($item['reason']) ?></li>
+                <li><?= $e($item['authority']) ?> - <?= $e($item['reason']) ?></li>
 <?php endforeach; ?>
             </ul>
         </section>

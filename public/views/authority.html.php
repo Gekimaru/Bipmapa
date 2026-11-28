@@ -37,7 +37,7 @@
 
         <section aria-labelledby="geo-heading">
             <h2 id="geo-heading">Geolokalizacja siedziby</h2>
-            <p><?= $e($authority['lat']) ?>&deg; N, <?= $e($authority['lng']) ?>&deg; E &ndash; lokalizacja <?= $e($authority['precision']) ?></p>
+            <p><?= $e($authority['lat']) ?>° N, <?= $e($authority['lng']) ?>° E - lokalizacja <?= $e($authority['precision']) ?></p>
             <p><a href="/">Otwórz na pełnej mapie</a></p>
             <details>
                 <summary>Zgłoś błędną lokalizację</summary>

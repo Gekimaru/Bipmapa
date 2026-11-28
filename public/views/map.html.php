@@ -71,14 +71,14 @@
             <aside aria-labelledby="legend-heading">
                 <h3 id="legend-heading">Legenda</h3>
                 <p>Wielkość i barwa klastra (wolumen): 1-10, 11-50, 50+.</p>
-                <p>Precyzja lokalizacji: ciągła obwódka &ndash; dokładny adres siedziby; przerywana &ndash; przybliżona (gmina).</p>
+                <p>Precyzja lokalizacji: ciągła obwódka - dokładny adres siedziby; przerywana - przybliżona (gmina).</p>
             </aside>
             <h3>Zamawiający (<?= count($authorities) ?>)</h3>
             <ul>
 <?php foreach ($authorities as $authority): ?>
                 <li>
                     <a href="/authorities/<?= $e($authority['id']) ?>"><?= $e($authority['name']) ?></a>
-                    &ndash; <?= $e($authority['city']) ?>, <?= $e($authority['voivodeship']) ?>
+                    - <?= $e($authority['city']) ?>, <?= $e($authority['voivodeship']) ?>
                     (lokalizacja <?= $e($authority['precision']) ?>)
                 </li>
 <?php endforeach; ?>

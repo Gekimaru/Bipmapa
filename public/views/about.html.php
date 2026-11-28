@@ -1,6 +1,6 @@
     <main id="content">
         <header>
-            <p>Dokumentacja &middot; metodologia</p>
+            <p>Dokumentacja · metodologia</p>
             <h1>O projekcie bipmap</h1>
             <p>Niezależna platforma wizualizacji i monitorowania wydatków publicznych oraz zamówień rządowych i samorządowych w Polsce.</p>
             <dl>
@@ -38,10 +38,10 @@
 
         <section id="geocoding" aria-labelledby="geocoding-heading">
             <h2 id="geocoding-heading">Geokodowanie i ograniczenia</h2>
-            <h3>Poziom 1 &ndash; pełna precyzja</h3>
-            <p>Adres punktowy siedziby lub obiektu &ndash; znacznik z ciągłą obwódką.</p>
-            <h3>Poziom 2 &ndash; przybliżenie</h3>
-            <p>Centroid gminy lub miasta, gdy podano tylko miejscowość &ndash; znacznik z przerywaną obwódką.</p>
+            <h3>Poziom 1 - pełna precyzja</h3>
+            <p>Adres punktowy siedziby lub obiektu - znacznik z ciągłą obwódką.</p>
+            <h3>Poziom 2 - przybliżenie</h3>
+            <p>Centroid gminy lub miasta, gdy podano tylko miejscowość - znacznik z przerywaną obwódką.</p>
             <details>
                 <summary>Zastrzeżenie prawne i opóźnienia</summary>
                 <p>Dane mogą zawierać opóźnienia. Wiążącym źródłem jest oryginalne ogłoszenie w BZP.</p>

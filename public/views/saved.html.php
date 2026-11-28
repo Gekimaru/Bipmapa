@@ -14,7 +14,7 @@
             <h2 id="views-heading">Zapisane widoki (<?= count($savedViews) ?>)</h2>
             <details>
                 <summary>Jak działają zapisane widoki?</summary>
-                <p>Ustaw filtry na mapie i kliknij &bdquo;Zapisz ten widok&rdquo;. Widok przechowuje zasięg, filtry CPV i słowa kluczowe.</p>
+                <p>Ustaw filtry na mapie i kliknij „Zapisz ten widok”. Widok przechowuje zasięg, filtry CPV i słowa kluczowe.</p>
             </details>
 <?php if ($savedViews === []): ?>
             <p>Nie masz jeszcze zapisanych widoków.</p>

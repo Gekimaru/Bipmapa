@@ -4,7 +4,7 @@
         </nav>
         <article>
             <h1><?= $e($notice['title']) ?></h1>
-            <p><?= $e($notice['type']) ?> &middot; <?= $e($notice['bzpNumber']) ?></p>
+            <p><?= $e($notice['type']) ?> · <?= $e($notice['bzpNumber']) ?></p>
             <dl>
                 <dt>Zamawiający</dt>
                 <dd>
