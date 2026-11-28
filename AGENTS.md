@@ -6,6 +6,9 @@ Operational notes for AI agents working in this repository. Human-facing docs li
 Bipmapa: a map of Polish public contracting authorities built from BZP (e-Zamówienia) notices.
 Plain PHP 8.3 (no framework), hand-written MVC, PostgreSQL 17, Nginx, Docker Compose. University project
 (WDPAI, PK) - the author must understand and defend every line, so prefer simple, explicit code.
+Follow current practice, not legacy habits: if new projects no longer do something (e.g. header/footer partials
+that split tags across files, views relying on implicit outer variables), use today's equivalent. Don't force
+trendy patterns where a simple one is enough.
 
 ## Architecture
 ```
