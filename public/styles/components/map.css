@@ -1,0 +1,82 @@
+/* Map placeholder (real Leaflet map comes in lab 11), its legend and the authority result list. */
+.map-frame {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.map-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 22rem;
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 3rem,
+      var(--color-map-line) 3rem calc(3rem + 1px)
+    ),
+    var(--color-map-bg);
+  text-align: center;
+
+  p {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (min-width: 1024px) {
+    min-height: 32rem;
+  }
+}
+
+.legend {
+  font-size: var(--font-size-sm);
+
+  h3 {
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin-bottom: var(--space-2);
+  }
+
+  /* Desktop: floats over the bottom-right corner of the map. */
+  @media (min-width: 1024px) {
+    position: absolute;
+    inset-block-end: var(--space-4);
+    inset-inline-end: var(--space-4);
+    max-width: 22rem;
+    padding: var(--space-3) var(--space-4);
+    box-shadow: var(--shadow-pop);
+  }
+}
+
+.result-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: start;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  a {
+    font-weight: 700;
+  }
+}
