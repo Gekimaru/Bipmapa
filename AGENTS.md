@@ -23,6 +23,9 @@ src/View/Html.php       output escaping helper (views get it as $e)
 public/views/layout.html.php  the only file with <!DOCTYPE>, <html>, <head>, <body>; prints $content
 public/views/*.html.php views (page body only); public/views/components/ = standalone components (head, nav, footer)
 src/View/Component.php  renders a component in isolation (views/layout get it as $component)
+public/styles/           tokens.css (theme variables) -> base.css -> layout.css -> components/*.css (one file per component),
+                        linked in that order by components/head.html.php ($stylesheets)
+public/js/theme.js      light/dark/system switch; the inline script in head sets data-theme before CSS (no FOUC)
 docker/                 nginx, php (entrypoint runs composer install), db (init.sql)
 ```
 Request flow: `GET /notices/1` -> nginx (`try_files` -> `index.php`) -> `Routing::dispatch` (regex, `id` validated
@@ -57,6 +60,10 @@ docker compose logs php | grep -iE 'warning|notice|fatal'   # must be empty
   in a comment at the top of the file.
 - Route params named `id` / `*Id` are validated as positive ints in `Routing` (400 otherwise).
 - HTML: semantic, real elements only (`details/summary`, `fieldset/legend`, `label` per input), `lang="pl"`.
+- CSS: colours only via tokens (`var(--color-...)`), never hex in components; dark values live only in
+  `html[data-theme="dark"]` in tokens.css. Variants change component variables (`--btn-bg`, `--badge-fg`) instead of
+  repeating rules. Native CSS nesting, no build step. New component = new file in `public/styles/components/` +
+  an entry in `$stylesheets`. Check contrast with `python ../../reviews/contrast-check.py` after changing tokens.
 - LF line endings (`.gitattributes`). Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), small.
 
 ## Rules for AI agents
