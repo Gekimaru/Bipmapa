@@ -1,7 +1,3 @@
-<?php
-require __DIR__ . '/components/head.html.php';
-require __DIR__ . '/components/nav.html.php';
-?>
     <main id="content">
         <h1>Mapa zamówień publicznych</h1>
 
@@ -89,4 +85,3 @@ require __DIR__ . '/components/nav.html.php';
             </ul>
         </section>
     </main>
-<?php require __DIR__ . '/components/footer.html.php'; ?>

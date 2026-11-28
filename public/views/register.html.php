@@ -1,7 +1,3 @@
-<?php
-require __DIR__ . '/components/head.html.php';
-require __DIR__ . '/components/nav.html.php';
-?>
     <main id="content">
         <h1>Dostęp do portalu</h1>
         <p>Zapisuj filtry i obserwuj zamawiających.</p>
@@ -42,4 +38,3 @@ require __DIR__ . '/components/nav.html.php';
         </form>
         <p>Twoje dane chronione zgodnie z RODO. <a href="/about">Polityka prywatności</a></p>
     </main>
-<?php require __DIR__ . '/components/footer.html.php'; ?>

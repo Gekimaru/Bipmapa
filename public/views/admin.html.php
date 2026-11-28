@@ -1,7 +1,3 @@
-<?php
-require __DIR__ . '/components/head.html.php';
-require __DIR__ . '/components/nav.html.php';
-?>
     <div>
     <aside aria-labelledby="modules-heading">
         <h2 id="modules-heading">Moduły systemu</h2>
@@ -90,4 +86,3 @@ require __DIR__ . '/components/nav.html.php';
         </section>
     </main>
     </div>
-<?php require __DIR__ . '/components/footer.html.php'; ?>

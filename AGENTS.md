@@ -17,12 +17,14 @@ src/data/SampleData.php TEMPORARY in-memory data; replaced by repositories (labs
 src/models/             (planned) entities + enums           -> App\Model\
 src/repositories/       (planned) ALL SQL, PDO prepared only -> App\Repository\
 src/View/Html.php       output escaping helper (views get it as $e)
-public/views/*.html.php views; public/views/components/ = head, nav, footer partials
+public/views/layout.html.php  the only file with <!DOCTYPE>, <html>, <head>, <body>; prints $content
+public/views/*.html.php views (page body only); public/views/components/ = standalone components (head, nav, footer)
+src/View/Component.php  renders a component in isolation (views/layout get it as $component)
 docker/                 nginx, php (entrypoint runs composer install), db (init.sql)
 ```
 Request flow: `GET /notices/1` -> nginx (`try_files` -> `index.php`) -> `Routing::dispatch` (regex, `id` validated
 as positive int, else 400) -> `NoticeController::show(1)` -> (later `NoticeRepository` -> PostgreSQL) ->
-`AppController::render('notice', [...])` -> escaped HTML. Any `HttpException` is caught in `index.php` and
+`AppController::render('notice', [...])` -> view rendered into `$content` -> `layout.html.php` -> escaped HTML. Any `HttpException` is caught in `index.php` and
 rendered by `ErrorController` with the right status (404 uses `not-found`, others `error`).
 
 ## Commands (Docker runs on carbon, not on Windows)
@@ -40,8 +42,16 @@ docker compose logs php | grep -iE 'warning|notice|fatal'   # must be empty
 ## Conventions
 - Every PHP file: `declare(strict_types=1);`, typed properties/params/returns, namespaces per PSR-4 (composer.json).
 - Backend must stay object-oriented (rubric hard gate): no procedural business logic, no SQL outside repositories.
-- Adding a page: route in `public/index.php` -> method on a controller -> view in `public/views/` that includes
-  `components/head`, `nav`, `footer`. Pass at least two values to the view; every view output goes through `$e()`.
+- Adding a page: route in `public/index.php` -> method on a controller -> view in `public/views/` containing only
+  the page body (usually one `<main id="content">`). `render()` wraps it in `layout.html.php`; views never include
+  the layout, nav or footer themselves. Pass at least two values to the view; every view output goes through `$e()`.
+- Views and components are self-contained: every element a file opens it also closes, and it never closes an
+  element opened elsewhere. No dangling `<html>`, `<body>`, `<main>`, `<div>`... split across files. Only
+  `layout.html.php` owns the document skeleton (`<!DOCTYPE>`, `<html>`, `<head>`, `<body>`).
+- Components (`public/views/components/`) are standalone, not partials: render them only with
+  `<?= $component('name', ['prop' => $value]) ?>` (`App\View\Component`), never `require`/`include` them.
+  A component sees only the props passed in (plus `$e`), never the caller's variables, and documents its props
+  in a comment at the top of the file.
 - Route params named `id` / `*Id` are validated as positive ints in `Routing` (400 otherwise).
 - HTML: semantic, real elements only (`details/summary`, `fieldset/legend`, `label` per input), `lang="pl"`.
 - LF line endings (`.gitattributes`). Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), small.

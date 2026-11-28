@@ -1,7 +1,3 @@
-<?php
-require __DIR__ . '/components/head.html.php';
-require __DIR__ . '/components/nav.html.php';
-?>
     <main id="content">
         <header>
             <p>Panel użytkownika / monitorowanie</p>
@@ -94,4 +90,3 @@ require __DIR__ . '/components/nav.html.php';
             <form action="/logout" method="post"><button type="submit">Wyloguj</button></form>
         </aside>
     </main>
-<?php require __DIR__ . '/components/footer.html.php'; ?>

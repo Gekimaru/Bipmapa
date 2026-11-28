@@ -1,7 +1,3 @@
-<?php
-require __DIR__ . '/components/head.html.php';
-require __DIR__ . '/components/nav.html.php';
-?>
     <main id="content">
         <header>
             <p>Dokumentacja &middot; metodologia</p>
@@ -84,4 +80,3 @@ require __DIR__ . '/components/nav.html.php';
             </form>
         </section>
     </main>
-<?php require __DIR__ . '/components/footer.html.php'; ?>

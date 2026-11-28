@@ -1,7 +1,3 @@
-<?php
-require __DIR__ . '/components/head.html.php';
-require __DIR__ . '/components/nav.html.php';
-?>
     <main id="content">
         <nav aria-label="Okruszki">
             <a href="/notices">Lista przetargów</a>
@@ -35,4 +31,3 @@ require __DIR__ . '/components/nav.html.php';
             </section>
         </article>
     </main>
-<?php require __DIR__ . '/components/footer.html.php'; ?>

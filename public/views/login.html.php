@@ -1,7 +1,3 @@
-<?php
-require __DIR__ . '/components/head.html.php';
-require __DIR__ . '/components/nav.html.php';
-?>
     <main id="content">
         <h1>Dostęp do portalu</h1>
         <p>Zapisuj filtry i obserwuj zamawiających.</p>
@@ -47,4 +43,3 @@ require __DIR__ . '/components/nav.html.php';
             <p>Przeglądanie mapy, statystyk zamówień oraz bazy ogłoszeń z BZP nie wymaga logowania. Konto pozwala na zapisywanie obszarów poszukiwań i obserwowanych zamawiających.</p>
         </aside>
     </main>
-<?php require __DIR__ . '/components/footer.html.php'; ?>
