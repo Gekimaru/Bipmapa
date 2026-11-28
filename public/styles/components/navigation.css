@@ -1,0 +1,176 @@
+/* Brand, top-bar search and every navigation pattern: main nav, admin side nav, auth tabs, breadcrumb, pagination. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+/* Logo mark drawn in CSS: rounded square with a ring. */
+.brand__mark {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.55rem;
+    border: 3px solid var(--color-on-primary);
+    border-radius: 50%;
+  }
+}
+
+.search {
+  display: flex;
+  gap: var(--space-2);
+
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/*
+ * Shared nav link: main nav, side nav and tabs differ only in layout and in the
+ * colours of the current page (--nav-current-*). The current page is also marked
+ * with aria-current and bold text, so it never relies on colour alone.
+ */
+:is(.main-nav, .side-nav, .tabs) {
+  --nav-current-bg: var(--color-primary);
+  --nav-current-fg: var(--color-on-primary);
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--color-surface-muted);
+    }
+
+    &[aria-current="page"] {
+      background: var(--nav-current-bg);
+      color: var(--nav-current-fg);
+      font-weight: 700;
+    }
+  }
+}
+
+.main-nav {
+  --nav-current-bg: var(--color-info-bg);
+  --nav-current-fg: var(--color-info-text);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  a {
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1280px) {
+    ul {
+      flex-wrap: nowrap;
+    }
+
+    a {
+      padding-inline: var(--space-2);
+    }
+  }
+
+  @media (min-width: 1536px) {
+    a {
+      padding-inline: var(--space-3);
+    }
+  }
+}
+
+.side-nav ul {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.tabs {
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+    padding: var(--space-1);
+    border-radius: var(--radius);
+    background: var(--color-surface-muted);
+  }
+
+  a {
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-align: center;
+
+    &:hover:not([aria-current]) {
+      background: var(--color-surface);
+    }
+  }
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  list-style: none;
+
+  li + li::before {
+    content: "/";
+    margin-inline-end: var(--space-2);
+  }
+}
+
+.pagination {
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-height-sm);
+    padding: 0 var(--space-4);
+    border: var(--border-strong);
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--color-surface-muted);
+    }
+  }
+}
