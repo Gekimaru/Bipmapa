@@ -14,14 +14,14 @@ $navItems = [
     '/login' => 'Zaloguj',
 ];
 ?>
-<header>
-    <a href="/">bipmap</a>
-    <form action="/notices" method="get" role="search">
-        <label for="global-search">Szukaj zamawiającego lub przetargu</label>
+<header class="topbar">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>bipmap</a>
+    <form class="search" action="/notices" method="get" role="search">
+        <label class="visually-hidden" for="global-search">Szukaj zamawiającego lub przetargu</label>
         <input type="search" id="global-search" name="q" maxlength="100" placeholder="Szukaj zamawiającego lub przetargu...">
-        <button type="submit">Szukaj</button>
+        <button type="submit" class="btn btn--primary">Szukaj</button>
     </form>
-    <nav aria-label="Główna nawigacja">
+    <nav class="main-nav" aria-label="Główna nawigacja">
         <ul>
 <?php foreach ($navItems as $href => $label): ?>
             <li><a href="<?= $e($href) ?>"<?= $href === $active ? ' aria-current="page"' : '' ?>><?= $e($label) ?></a></li>
