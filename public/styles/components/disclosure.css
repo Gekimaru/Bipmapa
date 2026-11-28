@@ -1,0 +1,48 @@
+/* <details>/<summary> panels; .filter-group is the map filter accordion variant. */
+.disclosure {
+  padding: 0 var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-surface-muted);
+
+  > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) 0;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "▾";
+      transition: rotate var(--duration-fast);
+    }
+  }
+
+  &[open] {
+    padding-bottom: var(--space-3);
+
+    > summary::after {
+      rotate: 180deg;
+    }
+  }
+}
+
+.filter-group {
+  margin-bottom: var(--space-3);
+
+  > summary {
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  fieldset {
+    background: var(--color-surface);
+  }
+}

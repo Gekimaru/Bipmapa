@@ -1,0 +1,67 @@
+/* Definition-list facts, CPV share meters and plain stacked lists. */
+
+/* <dl class="facts"> with <div><dt>..</dt><dd>..</dd></div> groups as grid cells. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-surface-muted);
+
+  dt {
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  dd {
+    font-weight: 700;
+  }
+}
+
+.facts--stack {
+  grid-template-columns: 1fr;
+}
+
+meter {
+  width: 100%;
+  height: 0.75rem;
+  accent-color: var(--color-primary);
+}
+
+/* Label + percentage on one row, meter full width below. */
+.share-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-3);
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  meter {
+    grid-column: 1 / -1;
+  }
+}
+
+.plain-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    background: var(--color-surface-muted);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+  }
+}
