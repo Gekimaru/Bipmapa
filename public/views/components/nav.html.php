@@ -1,6 +1,6 @@
 <?php
 /**
- * Component: site header with search and main navigation.
+ * Component: site header with search, main navigation and the theme switch (public/js/theme.js).
  * Props: string $active - path of the current page, marked with aria-current.
  *
  * @var string $active
@@ -28,4 +28,15 @@ $navItems = [
 <?php endforeach; ?>
         </ul>
     </nav>
+    <div class="theme-switch" role="group" aria-label="Motyw kolorystyczny">
+        <button type="button" class="theme-switch__btn" data-theme-choice="light" aria-pressed="false" title="Jasny motyw">
+            <span aria-hidden="true">☀</span><span class="theme-switch__text">Jasny</span>
+        </button>
+        <button type="button" class="theme-switch__btn" data-theme-choice="dark" aria-pressed="false" title="Ciemny motyw">
+            <span aria-hidden="true">☾</span><span class="theme-switch__text">Ciemny</span>
+        </button>
+        <button type="button" class="theme-switch__btn" data-theme-choice="system" aria-pressed="false" title="Motyw zgodny z systemem">
+            <span aria-hidden="true">◐</span><span class="theme-switch__text">System</span>
+        </button>
+    </div>
 </header>

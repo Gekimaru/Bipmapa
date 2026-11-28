@@ -1,6 +1,6 @@
 <?php
 /**
- * Component: document <head> (meta, title, theme bootstrap, stylesheets).
+ * Component: document <head> (meta, title, theme bootstrap, stylesheets, scripts).
  * Props: string $pageTitle - page name shown before "| Bipmapa" in the title.
  *
  * @var string $pageTitle
@@ -20,6 +20,7 @@ $stylesheets = [
     'components/map',
     'components/tables',
     'components/lists',
+    'components/theme-switch',
 ];
 ?>
 <head>
@@ -45,4 +46,5 @@ $stylesheets = [
 <?php foreach ($stylesheets as $stylesheet): ?>
     <link rel="stylesheet" href="/styles/<?= $e($stylesheet) ?>.css">
 <?php endforeach; ?>
+    <script type="module" src="/js/theme.js"></script>
 </head>
