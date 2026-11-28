@@ -1,28 +1,44 @@
-    <main id="content">
-        <nav aria-label="Okruszki">
-            <a href="/notices">Lista przetargów</a>
+    <main id="content" class="page page--prose">
+        <nav class="breadcrumb" aria-label="Okruszki">
+            <ol>
+                <li><a href="/notices">Lista przetargów</a></li>
+                <li><span aria-current="page"><?= $e($notice['bzpNumber']) ?></span></li>
+            </ol>
         </nav>
-        <article>
-            <h1><?= $e($notice['title']) ?></h1>
-            <p><?= $e($notice['type']) ?> · <?= $e($notice['bzpNumber']) ?></p>
-            <dl>
-                <dt>Zamawiający</dt>
-                <dd>
+        <article class="card stack">
+            <header class="stack stack--sm">
+                <p class="badge <?= $notice['status'] === 'active' ? 'badge--success' : 'badge--info' ?>"><?= $e($notice['type']) ?></p>
+                <h1><?= $e($notice['title']) ?></h1>
+                <p class="muted mono"><?= $e($notice['bzpNumber']) ?></p>
+            </header>
+            <dl class="facts">
+                <div>
+                    <dt>Zamawiający</dt>
+                    <dd>
 <?php if ($authority !== null): ?>
-                    <a href="/authorities/<?= $e($authority['id']) ?>"><?= $e($authority['name']) ?></a>, <?= $e($authority['city']) ?>
+                        <a href="/authorities/<?= $e($authority['id']) ?>"><?= $e($authority['name']) ?></a>, <?= $e($authority['city']) ?>
 <?php else: ?>
-                    <?= $e($notice['authorityName']) ?>
+                        <?= $e($notice['authorityName']) ?>
 <?php endif; ?>
-                </dd>
-                <dt>Rodzaj zamówienia</dt>
-                <dd><?= $e($notice['orderType']) ?></dd>
-                <dt>Kategoria CPV</dt>
-                <dd><?= $e($notice['cpv']) ?></dd>
-                <dt>Opublikowano</dt>
-                <dd><time datetime="<?= $e($notice['publishedAt']) ?>"><?= $e($notice['publishedAt']) ?></time></dd>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Rodzaj zamówienia</dt>
+                    <dd><?= $e($notice['orderType']) ?></dd>
+                </div>
+                <div>
+                    <dt>Kategoria CPV</dt>
+                    <dd><?= $e($notice['cpv']) ?></dd>
+                </div>
+                <div>
+                    <dt>Opublikowano</dt>
+                    <dd><time datetime="<?= $e($notice['publishedAt']) ?>"><?= $e($notice['publishedAt']) ?></time></dd>
+                </div>
 <?php if ($notice['deadline'] !== ''): ?>
-                <dt>Termin składania ofert</dt>
-                <dd><time datetime="<?= $e($notice['deadline']) ?>"><?= $e($notice['deadline']) ?></time></dd>
+                <div>
+                    <dt>Termin składania ofert</dt>
+                    <dd><time datetime="<?= $e($notice['deadline']) ?>"><?= $e($notice['deadline']) ?></time></dd>
+                </div>
 <?php endif; ?>
             </dl>
             <section aria-labelledby="desc-heading">
