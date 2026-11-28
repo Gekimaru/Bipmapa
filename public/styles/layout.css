@@ -1,0 +1,220 @@
+/*
+ * Page structure: top bar, page containers, two-column shells, footer, shared grids.
+ * Mobile first; breakpoints at 600px (tablet) and 1024px (desktop); the top bar also uses 1280px.
+ */
+
+/* ---- top bar: grid areas rearrange per breakpoint ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "brand  theme"
+    "search search"
+    "nav    nav";
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border);
+  background: var(--color-surface);
+
+  .brand {
+    grid-area: brand;
+  }
+  .search {
+    grid-area: search;
+  }
+  .main-nav {
+    grid-area: nav;
+  }
+  .theme-switch {
+    grid-area: theme;
+    justify-self: end;
+  }
+
+  @media (min-width: 600px) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand search theme"
+      "nav   nav    nav";
+  }
+
+  @media (min-width: 1024px) {
+    padding-inline: var(--space-6);
+  }
+
+  /* One row only when the whole nav fits; search takes what is left. */
+  @media (min-width: 1280px) {
+    grid-template-columns: auto minmax(12rem, 1fr) auto auto;
+    grid-template-areas: "brand search nav theme";
+  }
+}
+
+/* ---- generic page ---- */
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.page {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+
+  @media (min-width: 1024px) {
+    padding-inline: var(--space-6);
+  }
+}
+
+.page--narrow {
+  max-width: 34rem;
+}
+
+.page--prose {
+  max-width: 60rem;
+}
+
+.page-header {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+
+  > * {
+    margin: 0;
+  }
+}
+
+/* Vertical stack with even gaps; children lose their own margins. */
+.stack {
+  --stack-gap: var(--space-5);
+
+  display: grid;
+  gap: var(--stack-gap);
+  align-content: start;
+  min-width: 0;
+
+  > * {
+    margin: 0;
+  }
+}
+
+.stack--sm {
+  --stack-gap: var(--space-3);
+}
+
+/* Main content + side panel (authority, saved) on desktop. */
+.with-aside {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+  }
+}
+
+/* ---- map page: filter sidebar + map column ---- */
+.map-page {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4);
+
+  @media (min-width: 1024px) {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    padding: var(--space-5) var(--space-6) var(--space-6);
+
+    .filters {
+      position: sticky;
+      top: 6rem;
+      max-height: calc(100dvh - 7rem);
+      overflow-y: auto;
+    }
+  }
+}
+
+.map-column {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* ---- admin: module sidebar + content ---- */
+.admin-shell {
+  display: grid;
+  flex: 1 0 auto;
+
+  > main {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+    min-width: 0;
+    padding: var(--space-5) var(--space-4) var(--space-7);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 17rem minmax(0, 1fr);
+
+    > main {
+      padding-inline: var(--space-6);
+    }
+  }
+}
+
+.admin-sidebar {
+  padding: var(--space-4);
+  border-bottom: var(--border);
+  background: var(--color-surface);
+
+  @media (min-width: 1024px) {
+    padding: var(--space-5);
+    border-bottom: 0;
+    border-inline-end: var(--border);
+  }
+}
+
+/* ---- error pages ---- */
+.error-page {
+  justify-items: center;
+  padding-top: var(--space-7);
+  text-align: center;
+}
+
+/* ---- footer ---- */
+.site-footer {
+  padding: var(--space-4);
+  border-top: var(--border);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+
+  p {
+    margin: 0 0 var(--space-1);
+  }
+
+  @media (min-width: 1024px) {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* ---- shared grids ---- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-3);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
