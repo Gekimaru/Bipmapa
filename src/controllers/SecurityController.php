@@ -10,13 +10,14 @@ final class SecurityController extends AppController
 
     public function login(): void
     {
-        if (!$this->isPost()) {
+
+        if (!$this->request->isPost()) {
             $this->render('login', ['pageTitle' => 'Logowanie', 'active' => '/login', 'messages' => [], 'email' => '']);
             return;
         }
 
-        $email = trim((string) ($_POST['email'] ?? ''));
-        $password = (string) ($_POST['password'] ?? '');
+        $email = trim($this->request->post('email'));
+        $password = $this->request->post('password');
 
         $messages = [];
 
@@ -48,14 +49,15 @@ final class SecurityController extends AppController
 
     public function register(): void
     {
-        if (!$this->isPost()) {
+        
+        if (!$this->request->isPost()) {
             $this->render('register', ['pageTitle' => 'Rejestracja', 'active' => '/login', 'messages' => [], 'email' => '', 'minPasswordLength' => self::MIN_PASSWORD_LENGTH]);
             return;
         }
 
-        $email = trim((string) ($_POST['email'] ?? ''));
-        $password = (string) ($_POST['password'] ?? '');
-        $passwordConfirm = (string) ($_POST['password_confirm'] ?? '');
+        $email = trim($this->request->post('email'));
+        $password = $this->request->post('password');
+        $passwordConfirm = $this->request->post('password_confirm');
 
         $messages = [];
 
@@ -89,10 +91,6 @@ final class SecurityController extends AppController
         $this->redirect('/login');
     }
 
-    private function isPost(): bool
-    {
-        return $_SERVER['REQUEST_METHOD'] === 'POST';
-    }
 
     private function redirect(string $path): never
     {

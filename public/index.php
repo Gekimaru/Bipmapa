@@ -11,10 +11,12 @@ use App\Controller\NoticeController;
 use App\Controller\PageController;
 use App\Controller\SecurityController;
 use App\Http\HttpException;
+use App\Http\Request;
 use App\Routing;
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
+$request = Request::fromGlobals();
 $routing = new Routing();
 
 // All application routes live here (see PLAN.md section 4).
@@ -32,10 +34,10 @@ $routing->get('/admin', AdminController::class, 'index');
 
 // Central error handling: HttpException -> its status + error view, anything else -> 500.
 try {
-    $routing->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
+    $routing->dispatch($request);
 } catch (HttpException $exception) {
-    (new ErrorController())->http($exception);
+    (new ErrorController($request))->http($exception);
 } catch (Throwable $throwable) {
     error_log((string) $throwable);
-    (new ErrorController())->internal();
+    (new ErrorController($request))->internal();
 }

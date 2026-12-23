@@ -74,7 +74,7 @@ final class NoticeController extends AppController
 
     private function readQuery(): string
     {
-        $raw = $_GET['q'] ?? '';
+        $raw = $this->request->query('q', '');
         if (!is_string($raw)) {
             throw new BadRequestException('Parametr q musi być tekstem.');
         }
@@ -87,16 +87,16 @@ final class NoticeController extends AppController
 
     private function readType(): string
     {
-        $type = $_GET['type'] ?? 'all';
+        $type = $this->request->query('type', 'all');
         if (!is_string($type) || !in_array($type, ['all', 'announcements', 'results'], true)) {
             throw new BadRequestException('Parametr type musi mieć wartość all, announcements lub results.');
         }
         return $type;
     }
 
-    private function readPage(): int
-    {
-        $raw = $_GET['page'] ?? '1';
+        private function readPage(): int
+        {
+        $raw = $this->request->query('page', '1');
         if (!is_string($raw) || !ctype_digit($raw) || strlen($raw) > 6 || (int) $raw < 1) {
             throw new BadRequestException('Parametr page musi być dodatnią liczbą całkowitą.');
         }

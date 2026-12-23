@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Http\Request;
 use App\Controller\AppController;
 use App\Http\BadRequestException;
 use App\Http\MethodNotAllowedException;
@@ -59,12 +60,10 @@ final class Routing
      * @throws MethodNotAllowedException path known, but not for this method
      * @throws BadRequestException       path parameter ({id}) is malformed
      */
-    public function dispatch(string $method, string $uri): void
+    public function dispatch(Request $request): void
     {
-        $path = parse_url($uri, PHP_URL_PATH) ?: '/';
-        if ($path !== '/') {
-            $path = rtrim($path, '/');
-        }
+        $method = $request->method();
+        $path = $request->path();
 
         $allowed = [];
         $matched = null;
@@ -96,7 +95,7 @@ final class Routing
         }
 
         $controllerClass = $matched['controller'];
-        $controller = new $controllerClass();
+        $controller = new $controllerClass($request);
 
         if (!$controller instanceof AppController) {
             throw new \RuntimeException('Invalid controller');

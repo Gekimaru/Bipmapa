@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Http\Request;
 use App\View\Component;
 use App\View\Html;
 
 abstract class AppController
 {
+    public function __construct(protected readonly Request $request)
+    {
+        
+    }
+
     /**
      * Renders public/views/<template>.html.php inside public/views/layout.html.php.
      * The view only produces the page body; the layout owns the whole document (<html>, <head>, <body>).
@@ -17,7 +23,7 @@ abstract class AppController
      * (current nav path); the layout also gets `$content` (the rendered view).
      *
      * @param array<string,mixed> $variables
-     */
+    */
     protected function render(string $template, array $variables = []): void
     {
         $viewsPath = dirname(__DIR__, 2) . '/public/views/';
