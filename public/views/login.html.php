@@ -25,11 +25,14 @@
                     <p class="field">
                         <label for="email">Adres e-mail</label>
                         <input type="email" id="email" name="email" value="<?= $e($email) ?>" placeholder="np. jan.kowalski@firma.pl" autocomplete="email" required>
-                    </p>
+                        <?= $component('field-error', ['field' => 'email', 'errors' => $errors]) ?>
+                    </p>                    
+
                     <p class="field">
                         <label for="password">Hasło</label>
                         <input type="password" id="password" name="password" autocomplete="current-password" required>
                         <a class="small" href="/login">Nie pamiętasz hasła?</a>
+                        <?= $component('field-error', ['field' => 'password', 'errors' => $errors]) ?>
                     </p>
                     <p class="check">
                         <input type="checkbox" id="remember" name="remember" value="1">

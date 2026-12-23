@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Validation\Validator;
+
 final class SecurityController extends AppController
 {
     private const MIN_PASSWORD_LENGTH = 8;
@@ -12,7 +14,7 @@ final class SecurityController extends AppController
     {
 
         if (!$this->request->isPost()) {
-            $this->render('login', ['pageTitle' => 'Logowanie', 'active' => '/login', 'messages' => [], 'email' => '']);
+            $this->render('login', ['pageTitle' => 'Logowanie', 'active' => '/login', 'messages' => [], 'errors' => [], 'email' => '']);
             return;
         }
 
@@ -20,29 +22,30 @@ final class SecurityController extends AppController
         $password = $this->request->post('password');
 
         $messages = [];
+        $errors = [];
 
-        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            $messages[] = 'Podaj poprawny adres e-mail.';
-        }
+        $validator = (new Validator([
+            'email' => $email,
+            'password' => $password,
+        ]))
+            ->email('email')
+            ->required('password', "Podaj hasło.");
 
-   
 
-        if ($password === '') {
-            $messages[] = 'Podaj hasło.';
-        }
-
-        if ($messages === []) {
-            // TODO: pobrać użytkownika z bazy po e-mailu, sprawdzić password_verify(),
-            // potem session_regenerate_id(true), zapisać $_SESSION['user_id'] i redirect('/').
-            $messages[] = 'Logowanie nie jest jeszcze podłączone do bazy.';
-        }else {
+        if (!$validator->isValid()) {
             http_response_code(422);
+            $errors = $validator->errors();       
+        } else {
+            $messages[] = 'Logowanie nie jest jeszcze podłączone do bazy.';
         }
 
+        // TODO: pobrać użytkownika z bazy po e-mailu, sprawdzić password_verify(),
+        // potem session_regenerate_id(true), zapisać $_SESSION['user_id'] i redirect('/').
         $this->render('login', [
             'pageTitle' => 'Logowanie',
             'active' => '/login',
             'messages' => $messages,
+            'errors' => $errors,
             'email' => $email,
         ]);
     }
@@ -51,7 +54,7 @@ final class SecurityController extends AppController
     {
         
         if (!$this->request->isPost()) {
-            $this->render('register', ['pageTitle' => 'Rejestracja', 'active' => '/login', 'messages' => [], 'email' => '', 'minPasswordLength' => self::MIN_PASSWORD_LENGTH]);
+            $this->render('register', ['pageTitle' => 'Rejestracja', 'active' => '/login', 'errors' => [], 'email' => '', 'minPasswordLength' => self::MIN_PASSWORD_LENGTH]);
             return;
         }
 
@@ -59,27 +62,22 @@ final class SecurityController extends AppController
         $password = $this->request->post('password');
         $passwordConfirm = $this->request->post('password_confirm');
 
-        $messages = [];
-
-        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            $messages[] = 'Podaj poprawny adres e-mail.';
-        }
-
-        if (mb_strlen($password) < self::MIN_PASSWORD_LENGTH) {
-            $messages[] = sprintf('Hasło musi mieć co najmniej %d znaków.', self::MIN_PASSWORD_LENGTH);
-        }
-
-        if ($password !== $passwordConfirm) {
-            $messages[] = 'Hasła nie są takie same.';
-        }
-
-        if ($messages !== []) {
+        $validator = (new Validator([
+            'email' => $email,
+            'password' => $password,
+            'password_confirm' => $passwordConfirm,
+        ]))
+            ->email('email')
+            ->minLength('password', self::MIN_PASSWORD_LENGTH)
+            ->same('password_confirm', 'password', 'Hasła nie są takie same.');
+            
+        if (!$validator->isValid()) {
             http_response_code(422);
             $this->render('register', [
                 'pageTitle' => 'Rejestracja',
                 'active' => '/login',
                 'minPasswordLength' => self::MIN_PASSWORD_LENGTH,
-                'messages' => $messages,
+                'errors' => $validator->errors(),
                 'email' => $email,
             ]);
             return;
