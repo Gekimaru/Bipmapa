@@ -24,6 +24,8 @@ final class SecurityController extends AppController
             $messages[] = 'Podaj poprawny adres e-mail.';
         }
 
+   
+
         if ($password === '') {
             $messages[] = 'Podaj hasło.';
         }
@@ -32,6 +34,8 @@ final class SecurityController extends AppController
             // TODO: pobrać użytkownika z bazy po e-mailu, sprawdzić password_verify(),
             // potem session_regenerate_id(true), zapisać $_SESSION['user_id'] i redirect('/').
             $messages[] = 'Logowanie nie jest jeszcze podłączone do bazy.';
+        }else {
+            http_response_code(422);
         }
 
         $this->render('login', [
@@ -68,6 +72,7 @@ final class SecurityController extends AppController
         }
 
         if ($messages !== []) {
+            http_response_code(422);
             $this->render('register', [
                 'pageTitle' => 'Rejestracja',
                 'active' => '/login',
