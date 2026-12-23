@@ -19,7 +19,7 @@
                         <label for="type">Typ</label>
                         <select id="type" name="type">
                             <option value="all">Wszystkie</option>
-                            <option value="procurements">Ogłoszenia o zamówieniach</option>
+                            <option value="announcements">Ogłoszenia o zamówieniach</option>
                             <option value="results">Wyniki postępowań</option>
                         </select>
                     </p>
